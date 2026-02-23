@@ -1,14 +1,17 @@
 import express, { Application } from 'express';
-import routes from './routes';
+import { routes } from './routes';
 import { errorHandler } from './middlewares/errorHandler';
+import { TeacherService } from './services/teacher.service';
 
-const app: Application = express();
+export function initApp(teacherService: TeacherService) {
+    const app: Application = express();
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+    app.use(express.json());
+    app.use(express.urlencoded({ extended: true }));
 
-app.use('/', routes);
+    app.use('/api', routes(teacherService));
 
-app.use(errorHandler);
+    app.use(errorHandler);
 
-export default app;
+    return app;
+}

@@ -14,6 +14,7 @@ const envSchema = z.object({
   MONGO_URI: z.string().url(),
   REDIS_HOST: z.string().min(1),
   REDIS_PORT: z.string().transform(Number).pipe(z.number().positive()),
+  DB_TYPE: z.enum(['postgres']).default('postgres'),
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -25,7 +25,7 @@ jest.mock('mongoose', () => ({
 }));
 
 import request from 'supertest';
-import app from '../src/app';
+import { initApp } from '../src/app';
 
 describe('GET /health', () => {
   beforeAll(() => {
@@ -35,16 +35,18 @@ describe('GET /health', () => {
   afterAll(() => {
     // Cleanup after tests
   });
+  const teacherServiceMock = {} as any;
 
+  const app = initApp(teacherServiceMock);
   it('should return 200 with status ok', async () => {
-    const response = await request(app).get('/health');
+    const response = await request(app).get('/api/health');
 
     expect(response.status).toBe(200);
     expect(response.body.status).toBe('ok');
   });
 
   it('should return timestamp field', async () => {
-    const response = await request(app).get('/health');
+    const response = await request(app).get('/api/health');
 
     expect(response.status).toBe(200);
     expect(response.body.timestamp).toBeDefined();
@@ -54,7 +56,7 @@ describe('GET /health', () => {
   });
 
   it('should return services field', async () => {
-    const response = await request(app).get('/health');
+    const response = await request(app).get('/api/health');
 
     expect(response.status).toBe(200);
     expect(response.body.services).toBeDefined();
